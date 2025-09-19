@@ -35,11 +35,15 @@ public class EnterPinCodeActivity extends AppCompatActivity {
                 pinCodeEditText.setError("Incorrect PIN");
                 return;
             }
+
             String pkg = getIntent().getStringExtra("locked_package_name");
             if (TextUtils.isEmpty(pkg)) pkg = getPackageName();
 
-            // Grant a short-lived temp unlock (prevents immediate loop)
-            pinCodeManager.unlockAppTemporarily(pkg, DEFAULT_GRACE_MS);
+            // For QS Internet dialog: force *no grace* (0 ms) so every open requires PIN.
+            // For normal apps, keep your usual grace (e.g., 15s) to avoid loops.
+            long graceMs = "qs_internet_dialog".equals(pkg) ? 0L : DEFAULT_GRACE_MS;
+
+            pinCodeManager.unlockAppTemporarily(pkg, graceMs);
 
             Intent b = new Intent(AppLockService.ACTION_UNLOCK);
             b.putExtra("pkg", pkg);
@@ -47,6 +51,7 @@ public class EnterPinCodeActivity extends AppCompatActivity {
 
             setResult(Activity.RESULT_OK);
             finish();
+
         });
     }
 

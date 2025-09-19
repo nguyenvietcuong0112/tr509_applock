@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.graphics.drawable.Drawable;
 import android.os.AsyncTask;
 import android.os.Bundle;
@@ -20,7 +21,9 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 public class AllAppsFragment extends Fragment {
 
@@ -114,39 +117,68 @@ public class AllAppsFragment extends Fragment {
         @Override
         protected List<AppInfo> doInBackground(Void... voids) {
             PackageManager pm = requireContext().getPackageManager();
-            List<AppInfo> apps = new ArrayList<>();
+            String myPkg = requireContext().getPackageName();
 
-            List<ApplicationInfo> packages = pm.getInstalledApplications(PackageManager.GET_META_DATA);
-            for (ApplicationInfo packageInfo : packages) {
-                // Skip system apps unless they're on sdcard
-                if ((packageInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0
-                        && (packageInfo.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0) {
-                    continue;
+            // 1) Find all launchable activities (apps with launcher icon)
+            Intent main = new Intent(Intent.ACTION_MAIN, null);
+            main.addCategory(Intent.CATEGORY_LAUNCHER);
+            List<ResolveInfo> launchables = pm.queryIntentActivities(main, 0);
+
+            // 2) Deduplicate by package name
+            Set<String> launchablePkgs = new LinkedHashSet<>();
+            for (ResolveInfo ri : launchables) {
+                if (isCancelled()) break;
+                if (ri.activityInfo != null && ri.activityInfo.packageName != null) {
+                    launchablePkgs.add(ri.activityInfo.packageName);
                 }
-
-                // Skip our own app
-                if (packageInfo.packageName.equals(requireContext().getPackageName())) {
-                    continue;
-                }
-
-                AppInfo appInfo = new AppInfo();
-                appInfo.info = packageInfo;
-                appInfo.isLocked = pinCodeManager.isAppLocked(packageInfo.packageName);
-                apps.add(appInfo);
             }
+
+            // 3) Build list, skipping system packages and our own app
+            List<AppInfo> apps = new ArrayList<>();
+            for (String pkg : launchablePkgs) {
+                if (isCancelled()) break;
+                if (myPkg.equals(pkg)) continue;
+
+                try {
+                    ApplicationInfo ai = pm.getApplicationInfo(pkg, 0);
+
+                    // Exclude system apps (allow updated system apps if you want—currently excluded)
+                    boolean isPureSystem = (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0
+                            && (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0;
+                    if (isPureSystem) continue;
+
+                    CharSequence label = ai.loadLabel(pm);
+                    if (label == null || label.length() == 0) continue;
+
+                    AppInfo appInfo = new AppInfo();
+                    appInfo.info = ai;
+                    appInfo.label = label;
+                    appInfo.icon = ai.loadIcon(pm);
+                    appInfo.isLocked = pinCodeManager.isAppLocked(pkg);
+                    apps.add(appInfo);
+                } catch (PackageManager.NameNotFoundException ignored) { }
+            }
+
+            // 4) Sort by label
+            apps.sort((a, b) -> {
+                String la = a.label != null ? a.label.toString() : a.info.packageName;
+                String lb = b.label != null ? b.label.toString() : b.info.packageName;
+                return la.compareToIgnoreCase(lb);
+            });
 
             return apps;
         }
 
+
         @Override
         protected void onPostExecute(List<AppInfo> appInfos) {
-            if (isAdded()) {
-                adapter = new AppAdapter(requireContext(), appInfos);
-                listView.setAdapter(adapter);
-                swipeRefreshLayout.setRefreshing(false);
-            }
+            if (!isAdded()) return;
+            adapter = new AppAdapter(requireContext(), appInfos);
+            listView.setAdapter(adapter);
+            swipeRefreshLayout.setRefreshing(false);
         }
     }
+
 
     @Override
     public void onResume() {

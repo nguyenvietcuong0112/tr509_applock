@@ -19,12 +19,14 @@ public class AppLockForegroundService extends Service {
         super.onCreate();
         createNotificationChannel();
         Notification notification = new NotificationCompat.Builder(this, CHANNEL_ID)
-                .setContentTitle("App Lock Service")
-                .setContentText("App Lock service is running")
+                .setContentTitle("App Lock")
+                .setContentText("Protection is active")
                 .setSmallIcon(R.drawable.padlock)
+                .setOngoing(true)
                 .build();
         startForeground(1, notification);
     }
+
 
     @Nullable
     @Override
@@ -36,13 +38,14 @@ public class AppLockForegroundService extends Service {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel serviceChannel = new NotificationChannel(
                     CHANNEL_ID,
-                    "App Lock Service Channel",
-                    NotificationManager.IMPORTANCE_DEFAULT
+                    "App Lock Service",
+                    NotificationManager.IMPORTANCE_LOW
             );
+            serviceChannel.setShowBadge(false);
             NotificationManager manager = getSystemService(NotificationManager.class);
-            if (manager != null) {
-                manager.createNotificationChannel(serviceChannel);
-            }
+            if (manager != null) manager.createNotificationChannel(serviceChannel);
         }
     }
+
+
 }
