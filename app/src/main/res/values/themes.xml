@@ -1,8 +1,28 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Theme.AppLock" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.AppLock" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Primary brand color. -->
         <item name="colorPrimary">@color/light_green</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/light_green</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+        
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/orange_domino</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/orange_domino</item>
+        <item name="colorOnSecondaryContainer">@color/white</item>
+
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">@color/purple_700</item>
+        
+        <!-- Customize your theme here. -->
+        <item name="colorContainer">@color/white</item>
+    </style>
+
+    <style name="Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/purple_500</item>
         <item name="colorPrimaryVariant">@color/purple_700</item>
         <item name="colorOnPrimary">@color/white</item>
         <!-- Secondary brand color. -->
@@ -11,6 +31,10 @@
         <item name="colorOnSecondary">@color/black</item>
         <!-- Status bar color. -->
         <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <!-- Customizing Navigation Bar Active Indicator -->
+        <item name="colorSecondaryContainer">@color/orange_domino</item>
+        <item name="colorOnSecondaryContainer">@color/white</item>
         <!-- Customize your theme here. -->
     </style>
+
 </resources>

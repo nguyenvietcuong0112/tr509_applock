@@ -1,10 +1,9 @@
 <resources>
-    <string name="app_name">App Lock</string>
-    <!-- TODO: Remove or change this placeholder text -->
+    <string name="app_name">App Lock – Protect Privacy</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="about_the_app">About This App:
-This application, developed by Davit Abulashvili, is designed to lock apps on Android devices, providing enhanced security and privacy for your applications.
-Copyright
-© 2024 Davit Abulashvili. All rights reserved.</string>
+    <string name="about_the_app"></string>
+    <string name="unresponsive_or_laggy">Unable to\nadd expense</string>
+    <string name="try_again">Try Again</string>
+    <string name="not_much_more_useful_nthan_the_defaults">Unable to\nadd income</string>
     <string name="accessibility_service_description">App Lock needs accessibility service to detect when protected apps are launched and show the lock screen. This allows the app to keep your selected apps secure.</string>
 </resources>

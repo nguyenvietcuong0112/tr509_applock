@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "474527678848",
+    "project_id": "tr509-applock",
+    "storage_bucket": "tr509-applock.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:474527678848:android:9a9b7259b0f57465514165",
+        "android_client_info": {
+          "package_name": "com.app.lockit.smartlock"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAN5gJ1yKvkh51PiEr3IKmyUH89br3gkLs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

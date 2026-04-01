@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardTheme"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp"
+    app:cardUseCompatPadding="true">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="160dp">
+
+        <ImageView
+            android:id="@+id/imgThemeBackground"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
+
+        <!-- Mini PIN Pad Overlay -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:alpha="0.8">
+
+            <!-- 3 Dots -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="12dp">
+                <View android:layout_width="6dp" android:layout_height="6dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="2dp"/>
+                <View android:layout_width="6dp" android:layout_height="6dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="2dp"/>
+                <View android:layout_width="6dp" android:layout_height="6dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="2dp" android:alpha="0.4"/>
+            </LinearLayout>
+
+            <!-- Grid of 12 numbers -->
+            <GridLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:columnCount="3"
+                android:rowCount="4">
+                
+                <!-- Repeat for all 12 -->
+                <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="3dp"/>
+                <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="3dp"/>
+                <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="3dp"/>
+                
+                <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="3dp"/>
+                <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="3dp"/>
+                <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="3dp"/>
+
+                <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="3dp"/>
+                <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="3dp"/>
+                <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="3dp"/>
+
+                <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="3dp" android:visibility="invisible"/>
+                <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="3dp"/>
+                <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/ic_circle_white_mini" android:layout_margin="3dp" android:alpha="0.4"/>
+                
+            </GridLayout>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</androidx.cardview.widget.CardView>

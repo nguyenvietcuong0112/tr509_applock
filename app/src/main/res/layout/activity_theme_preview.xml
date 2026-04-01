@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#F8F9FA">
+
+        <!-- Custom Toolbar -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@color/white"
+            android:paddingHorizontal="12dp">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_centerVertical="true"
+                android:padding="8dp"
+                android:src="@drawable/ic_back_arrow"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <TextView
+                android:id="@+id/tvToolbarTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:text="Preview"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:gravity="center_horizontal">
+
+                <!-- Preview Card -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="480dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="8dp">
+
+                    <RelativeLayout
+                        android:id="@+id/rootPreviewLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_lock_gradient"
+                        android:padding="24dp">
+
+                        <TextView
+                            android:id="@+id/tvPinHint"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="48dp"
+                            android:text="Enter a 4 digit pin code"
+                            android:textColor="@color/white"
+                            android:textSize="16sp" />
+
+                        <!-- Dots -->
+                        <LinearLayout
+                            android:id="@+id/previewDots"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/tvPinHint"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="24dp"
+                            android:orientation="horizontal">
+
+                            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:layout_margin="6dp" android:src="@drawable/ic_circle_white_mini" />
+                            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:layout_margin="6dp" android:src="@drawable/ic_circle_white_mini" />
+                            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:layout_margin="6dp" android:src="@drawable/ic_circle_white_mini" android:alpha="0.5"/>
+                            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:layout_margin="6dp" android:src="@drawable/ic_circle_white_mini" android:alpha="0.5"/>
+                        </LinearLayout>
+
+                        <!-- Keypad -->
+                        <GridLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/previewDots"
+                            android:layout_centerInParent="true"
+                            android:layout_marginTop="32dp"
+                            android:columnCount="3"
+                            android:rowCount="4">
+
+                            <!-- Mock Keypad Buttons (Visual only) -->
+                            <TextView style="@style/PreviewKeypadButton" android:text="1" />
+                            <TextView style="@style/PreviewKeypadButton" android:text="2" />
+                            <TextView style="@style/PreviewKeypadButton" android:text="3" />
+                            
+                            <TextView style="@style/PreviewKeypadButton" android:text="4" />
+                            <TextView style="@style/PreviewKeypadButton" android:text="5" />
+                            <TextView style="@style/PreviewKeypadButton" android:text="6" />
+
+                            <TextView style="@style/PreviewKeypadButton" android:text="7" />
+                            <TextView style="@style/PreviewKeypadButton" android:text="8" />
+                            <TextView style="@style/PreviewKeypadButton" android:text="9" />
+
+                            <View android:layout_width="60dp" android:layout_height="60dp" android:layout_margin="8dp" android:visibility="invisible" />
+                            <TextView style="@style/PreviewKeypadButton" android:text="0" />
+                            <ImageView 
+                                android:layout_width="60dp" 
+                                android:layout_height="60dp" 
+                                android:layout_margin="8dp"
+                                android:padding="16dp"
+                                android:background="@drawable/bg_number_key_selector"
+                                android:src="@drawable/ic_backspace_white"
+                                android:alpha="0.7"/>
+
+                        </GridLayout>
+
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Preview"
+                    android:textColor="#495057"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/btnSave"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="24dp"
+                    android:text="Save"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="#5C7CFA"
+                    app:cornerRadius="8dp" />
+
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>

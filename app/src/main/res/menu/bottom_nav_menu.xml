@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_applock"
+        android:icon="@drawable/ic_lock_tab_white"
+        android:title="Applock" />
+    <item
+        android:id="@+id/nav_theme"
+        android:icon="@drawable/ic_theme_white"
+        android:title="Theme" />
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/settings_icon"
+        android:title="Settings" />
+</menu>

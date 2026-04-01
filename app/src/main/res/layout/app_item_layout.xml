@@ -40,13 +40,18 @@
         android:layout_alignStart="@id/titleTextView"
         android:textSize="12sp" />
 
-    <androidx.appcompat.widget.SwitchCompat
-        android:id="@+id/switchCompat"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+    <ImageView
+        android:id="@+id/lockIcon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
         android:layout_alignParentRight="true"
         android:layout_centerVertical="true"
-        app:trackTint="@color/gray" />
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:padding="4dp"
+        android:src="@drawable/ic_unlock_tab_gray"
+        tools:ignore="ContentDescription" />
 
     <View
         android:id="@+id/dividerView"

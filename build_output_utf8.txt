@@ -1,0 +1,687 @@
+﻿Reusing configuration cache.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:dataBindingTriggerDebug UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:dataBindingMergeDependencyArtifactsDebug UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:mergeDebugNativeLibs UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:stripDebugDebugSymbols UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:dataBindingGenBaseClassesDebug UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+
+> Task :app:compileDebugJavaWithJavac FAILED
+.\gradlew : C:\AppLock\app\sr
+c\main\java\com\app\lockit\sm
+artlock\utils\BudgetManager.j
+ava:6: error: package com.bud
+getly.cashflow.tracker.model 
+does not exist
+At line:1 char:1
++ .\gradlew assembleDebug 
+--console=plain > 
+build_output.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (C:\AppL  
+  ock\app\... does not exi   
+ st:String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+import com.budgetly.cashflow.
+tracker.model.BudgetItem;
+                             
+             ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\BudgetManager.java:7: 
+error: package com.budgetly.c
+ashflow.tracker.model does 
+not exist
+import com.budgetly.cashflow.
+tracker.model.TransactionMode
+l;
+                             
+             ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\SharePreferenceUtils.java:6
+: error: package com.budgetly
+.cashflow.tracker.model does 
+not exist
+import com.budgetly.cashflow.
+tracker.model.TransactionMode
+l;
+                             
+             ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\BudgetManager.java:31: 
+error: cannot find symbol
+    public void 
+saveBudgetItem(BudgetItem 
+item) {
+                             
+  ^
+  symbol:   class BudgetItem
+  location: class 
+BudgetManager
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\BudgetManager.java:37: 
+error: cannot find symbol
+    public List<BudgetItem> 
+getBudgetItems() {
+                ^
+  symbol:   class BudgetItem
+  location: class 
+BudgetManager
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\BudgetManager.java:46: 
+error: cannot find symbol
+    private void saveBudgetIt
+ems(List<BudgetItem> items) {
+                             
+         ^
+  symbol:   class BudgetItem
+  location: class 
+BudgetManager
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\SharePreferenceUtils.java:5
+6: error: cannot find symbol
+    public void saveTransacti
+on(TransactionModel 
+transaction) {
+                             
+   ^
+  symbol:   class 
+TransactionModel
+  location: class 
+SharePreferenceUtils
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\SharePreferenceUtils.java:6
+2: error: cannot find symbol
+    public TransactionModel 
+getTransaction() {
+           ^
+  symbol:   class 
+TransactionModel
+  location: class 
+SharePreferenceUtils
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\SharePreferenceUtils.java:7
+0: error: cannot find symbol
+    public void saveTransacti
+onList(List<TransactionModel>
+ transactions) {
+                             
+            ^
+  symbol:   class 
+TransactionModel
+  location: class 
+SharePreferenceUtils
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\SharePreferenceUtils.java:7
+8: error: cannot find symbol
+    public 
+List<TransactionModel> 
+getTransactionList() {
+                ^
+  symbol:   class 
+TransactionModel
+  location: class 
+SharePreferenceUtils
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\Constant.java:3: error: 
+package com.budgetly.cashflow
+.tracker does not exist
+import com.budgetly.cashflow.
+tracker.R;
+                             
+       ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\Constant.java:4: error: 
+package com.budgetly.cashflow
+.tracker.model does not exist
+import com.budgetly.cashflow.
+tracker.model.LanguageHandMod
+el;
+                             
+             ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\Constant.java:19: error: 
+cannot find symbol
+    public static 
+ArrayList<LanguageHandModel> 
+getLanguage() {
+                            ^
+  symbol:   class 
+LanguageHandModel
+  location: class Constant
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\LanguageCustomAdap
+ter.java:9: error: package co
+m.budgetly.cashflow.tracker.d
+atabinding does not exist
+import com.budgetly.cashflow.
+tracker.databinding.ItemCusto
+mLanguageBinding;
+                             
+                   ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\LanguageCustomAdap
+ter.java:10: error: package c
+om.budgetly.cashflow.tracker.
+model does not exist
+import com.budgetly.cashflow.
+tracker.model.LanguageModel;
+                             
+             ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\LanguageCustomAdap
+ter.java:15: error: cannot 
+find symbol
+    private 
+ArrayList<LanguageModel> 
+data = new ArrayList<>();
+                      ^
+  symbol:   class 
+LanguageModel
+  location: class 
+LanguageCustomAdapter
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\LanguageCustomAdap
+ter.java:19: error: cannot 
+find symbol
+    public LanguageCustomAdap
+ter(ArrayList<LanguageModel> 
+newData) {
+                             
+              ^
+  symbol:   class 
+LanguageModel
+  location: class 
+LanguageCustomAdapter
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\LanguageCustomAdap
+ter.java:23: error: cannot 
+find symbol
+    public void updateData(Ar
+rayList<LanguageModel> 
+newData) {
+                             
+        ^
+  symbol:   class 
+LanguageModel
+  location: class 
+LanguageCustomAdapter
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\LanguageCustomAdap
+ter.java:95: error: cannot 
+find symbol
+        void 
+onItemNewClick(int pos, 
+LanguageModel itemTabModel);
+                             
+        ^
+  symbol:   class 
+LanguageModel
+  location: interface 
+OnItemClickListener
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\LanguageCustomAdap
+ter.java:48: error: cannot 
+find symbol
+        private 
+ItemCustomLanguageBinding 
+binding;
+                ^
+  symbol:   class 
+ItemCustomLanguageBinding
+  location: class LanguageCus
+tomAdapter.TabItemViewHolder
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\LanguageCustomAdap
+ter.java:50: error: cannot 
+find symbol
+        public TabItemViewHol
+der(ItemCustomLanguageBinding
+ binding) {
+                             
+    ^
+  symbol:   class 
+ItemCustomLanguageBinding
+  location: class LanguageCus
+tomAdapter.TabItemViewHolder
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\UILanguageCustom.j
+ava:10: error: package com.bu
+dgetly.cashflow.tracker does 
+not exist
+import com.budgetly.cashflow.
+tracker.R;
+                             
+       ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\UILanguageCustom.j
+ava:11: error: package com.bu
+dgetly.cashflow.tracker.datab
+inding does not exist
+import com.budgetly.cashflow.
+tracker.databinding.LayoutLan
+guageCustomBinding;
+                             
+                   ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\UILanguageCustom.j
+ava:12: error: package com.bu
+dgetly.cashflow.tracker.model
+ does not exist
+import com.budgetly.cashflow.
+tracker.model.LanguageModel;
+                             
+             ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\UILanguageCustom.j
+ava:27: error: cannot find 
+symbol
+    private final 
+ArrayList<LanguageModel> 
+dataEng = new ArrayList<>();
+                            ^
+  symbol:   class 
+LanguageModel
+  location: class 
+UILanguageCustom
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\UILanguageCustom.j
+ava:28: error: cannot find 
+symbol
+    private final 
+ArrayList<LanguageModel> 
+dataPor = new ArrayList<>();
+                            ^
+  symbol:   class 
+LanguageModel
+  location: class 
+UILanguageCustom
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\UILanguageCustom.j
+ava:29: error: cannot find 
+symbol
+    private final 
+ArrayList<LanguageModel> 
+dataHindi = new 
+ArrayList<>();
+                            ^
+  symbol:   class 
+LanguageModel
+  location: class 
+UILanguageCustom
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\UILanguageCustom.j
+ava:32: error: cannot find 
+symbol
+    private 
+LayoutLanguageCustomBinding 
+binding;
+            ^
+  symbol:   class 
+LayoutLanguageCustomBinding
+  location: class 
+UILanguageCustom
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\UILanguageCustom.j
+ava:148: error: cannot find 
+symbol
+    public void upDateData(Ar
+rayList<LanguageModel> 
+dataEng1, 
+ArrayList<LanguageModel> 
+hindi, 
+ArrayList<LanguageModel> 
+dataPor1) {
+                             
+        ^
+  symbol:   class 
+LanguageModel
+  location: class 
+UILanguageCustom
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\UILanguageCustom.j
+ava:148: error: cannot find 
+symbol
+    public void upDateData(Ar
+rayList<LanguageModel> 
+dataEng1, 
+ArrayList<LanguageModel> 
+hindi, 
+ArrayList<LanguageModel> 
+dataPor1) {
+                             
+                             
+              ^
+  symbol:   class 
+LanguageModel
+  location: class 
+UILanguageCustom
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\UILanguageCustom.j
+ava:148: error: cannot find 
+symbol
+    public void upDateData(Ar
+rayList<LanguageModel> 
+dataEng1, 
+ArrayList<LanguageModel> 
+hindi, 
+ArrayList<LanguageModel> 
+dataPor1) {
+                             
+                             
+                             
+                 ^
+  symbol:   class 
+LanguageModel
+  location: class 
+UILanguageCustom
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\language\UILanguageCustom.j
+ava:173: error: cannot find 
+symbol
+    public void 
+onItemNewClick(int position, 
+LanguageModel itemTabModel) {
+                             
+                ^
+  symbol:   class 
+LanguageModel
+32 actionable tasks: 1 executed, 31 up-to-date
+Configuration cache entry reused.
+  location: class 
+UILanguageCustom
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\LoadNativeFull.java:6: 
+error: package com.budgetly.c
+ashflow.tracker does not 
+exist
+import com.budgetly.cashflow.
+tracker.R;
+                             
+       ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\LoadNativeFull.java:7: 
+error: package com.budgetly.c
+ashflow.tracker.activity 
+does not exist
+import com.budgetly.cashflow.
+tracker.activity.ActivityFull
+Callback;
+                             
+                ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\LoadNativeFull.java:8: 
+error: package com.budgetly.c
+ashflow.tracker.base does 
+not exist
+import com.budgetly.cashflow.
+tracker.base.BaseActivity;
+                             
+            ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\LoadNativeFull.java:9: 
+error: package com.budgetly.c
+ashflow.tracker.databinding 
+does not exist
+import com.budgetly.cashflow.
+tracker.databinding.ActivityN
+ativeFullBinding;
+                             
+                   ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\LoadNativeFull.java:11: 
+error: cannot find symbol
+public class LoadNativeFull 
+extends BaseActivity {
+                             
+       ^
+  symbol: class BaseActivity
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\LoadNativeFull.java:12: 
+error: cannot find symbol
+    
+ActivityNativeFullBinding 
+binding;
+    ^
+  symbol:   class 
+ActivityNativeFullBinding
+  location: class 
+LoadNativeFull
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\LoadNativeFull.java:15: 
+error: cannot find symbol
+    private static 
+ActivityFullCallback 
+callback;
+                   ^
+  symbol:   class 
+ActivityFullCallback
+  location: class 
+LoadNativeFull
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\LoadNativeFull.java:17: 
+error: cannot find symbol
+    public static void 
+open(Context context,String 
+id, ActivityFullCallback cb) 
+{
+                             
+                          ^
+  symbol:   class 
+ActivityFullCallback
+  location: class 
+LoadNativeFull
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\TransactionUpdateEvent.java
+:3: error: package com.budget
+ly.cashflow.tracker.model 
+does not exist
+import com.budgetly.cashflow.
+tracker.model.TransactionMode
+l;
+                             
+             ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\TransactionUpdateEvent.java
+:10: error: cannot find 
+symbol
+    private 
+List<TransactionModel> 
+transactionList;
+                 ^
+  symbol:   class 
+TransactionModel
+  location: class 
+TransactionUpdateEvent
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\TransactionUpdateEvent.java
+:12: error: cannot find 
+symbol
+    public TransactionUpdateE
+vent(List<TransactionModel> 
+transactionList) {
+                             
+          ^
+  symbol:   class 
+TransactionModel
+  location: class 
+TransactionUpdateEvent
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\TransactionUpdateEvent.java
+:16: error: cannot find 
+symbol
+    public 
+List<TransactionModel> 
+getTransactionList() {
+                ^
+  symbol:   class 
+TransactionModel
+  location: class 
+TransactionUpdateEvent
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\Utils.java:7: error: 
+package com.budgetly.cashflow
+.tracker.model does not exist
+import com.budgetly.cashflow.
+tracker.model.CurrencyUnitMod
+el;
+                             
+             ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\Utils.java:8: error: 
+package com.mynameismidori.cu
+rrencypicker does not exist
+import com.mynameismidori.cur
+rencypicker.ExtendedCurrency;
+                             
+           ^
+C:\AppLock\app\src\main\java\
+com\app\lockit\smartlock\util
+s\Utils.java:14: error: 
+cannot find symbol
+    public static 
+ArrayList<CurrencyUnitModel> 
+getCurrencyUnit() {
+                            ^
+  symbol:   class 
+CurrencyUnitModel
+  location: class Utils
+C:\AppLock\app\build\generate
+d\data_binding_base_class_sou
+rce_out\debug\out\com\app\loc
+kit\smartlock\databinding\Act
+ivitySetPatternBinding.java:1
+8: error: package smartlock 
+does not exist
+import smartlock.PatternView;
+                ^
+C:\AppLock\app\build\generate
+d\data_binding_base_class_sou
+rce_out\debug\out\com\app\loc
+kit\smartlock\databinding\Act
+ivitySetPatternBinding.java:2
+8: error: cannot find symbol
+  public final PatternView 
+patternView;
+               ^
+  symbol:   class PatternView
+  location: class 
+ActivitySetPatternBinding
+C:\AppLock\app\build\generate
+d\data_binding_base_class_sou
+rce_out\debug\out\com\app\loc
+kit\smartlock\databinding\Act
+ivitySetPatternBinding.java:3
+4: error: cannot find symbol
+      @NonNull PatternView 
+patternView, @NonNull 
+TextView textStatus) {
+               ^
+  symbol:   class PatternView
+  location: class 
+ActivitySetPatternBinding
+Note: Some input files use 
+or override a deprecated API.
+Note: Recompile with 
+-Xlint:deprecation for 
+details.
+50 errors
+
+FAILURE: Build failed with 
+an exception.
+
+* What went wrong:
+Execution failed for task ':a
+pp:compileDebugJavaWithJavac'
+.
+> Compilation failed; see 
+the compiler error output 
+for details.
+
+* Try:
+> Run with --info option to 
+get more log output.
+> Run with --scan to get 
+full insights.
+
+BUILD FAILED in 3s

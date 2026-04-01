@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#B71C1C"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp">
+
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:src="@drawable/ic_app_logo_premium"
+        android:tint="@color/white"
+        android:layout_marginBottom="24dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Security Verification"
+        android:textColor="@color/white"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Please verify your identity to uninstall AppLock Pro. This prevents unauthorized removal of your protection."
+        android:textColor="#FFCDD2"
+        android:textSize="14sp"
+        android:textAlignment="center"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="32dp" />
+
+    <EditText
+        android:id="@+id/editVerifyPin"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:hint="Enter PIN to proceed"
+        android:textColor="@color/white"
+        android:textColorHint="#CCFFCDD2"
+        android:inputType="numberPassword"
+        android:textAlignment="center"
+        android:background="@drawable/general_edit_text_design"
+        android:layout_marginBottom="24dp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnConfirmUninstall"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="VERIFY &amp; UNINSTALL"
+        android:textColor="#B71C1C"
+        android:textStyle="bold"
+        android:background="@drawable/button_design_enable"
+        android:backgroundTint="@color/white" />
+
+    <TextView
+        android:id="@+id/btnCancelUninstall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="CANCEL"
+        android:textColor="@color/white"
+        android:layout_marginTop="24dp"
+        android:padding="12dp"
+        android:textStyle="bold" />
+
+</LinearLayout>

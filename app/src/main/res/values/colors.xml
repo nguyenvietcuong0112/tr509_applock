@@ -13,8 +13,46 @@
     <color name="logo_color">#fcf8f9</color>
     <color name="light_green">#64c097</color>
     <color name="orange_domino">#FFB648</color>
-    <color name="gray">#6D675E</color>
     <color name="green_domino">#4F966B</color>
     <color name="light_gray">#BFBFBF</color>
+
+
+    <color name="red">#FFF2444C</color>
+    <color name="green">#FF4D9B29</color>
+    <color name="transparent">#00000000</color>
+    <color name="orange">#00FF9026</color>
+
+    <color name="color_chart1">#FFFF6C60</color>
+    <color name="color_chart2">#FF51DDFF</color>
+    <color name="color_chart3">#FF4DA9FF</color>
+    <color name="color_chart4">#FFB08AFF</color>
+    <color name="color_chart5">#FF1CC678</color>
+    <color name="color_chart6">#FFB08AFF</color>
+
+    <color name="grey">#737579</color>
+    <color name="blue_nhat">#D1EDFF</color>
+    <color name="grey_month">#F2F4F7</color>
+    <color name="icon_inactive">#C0BBBB</color>
+    <color name="background_color">#F8FAFC</color>
+    <!-- res/values/colors.xml -->
+    <color name="bubble_selected_color">#582C83</color>
+    <color name="bubble_unselected_color">#46484B</color>
+    <color name="bubble_selected_text_color">#FFFFFF</color>
+    <color name="background">#F8F4EC</color>
+
+    <color name="light_background">#F5F5F5</color>
+    <color name="gray">#808080</color>
+    <color name="color_F95B01">#3C2FB0</color>
+    <color name="color_010101">#010101</color>
+    <color name="color_F8F4EC">#F8F4EC</color>
+    <color name="color_F7DAC9">#E1EDFF</color>
+    <color name="color_0CC089">#0CC089</color>
+    <color name="color_9D9D9D">#9D9D9D</color>
+
+    <color name="color_black">#000000</color>
+    <color name="color_818181">#818181</color>
+    <color name="color_loan">#F7951D</color>
+    <color name="color_expense">#DF1E0A</color>
+    <color name="color_income">#199F51</color>
 
 </resources>
