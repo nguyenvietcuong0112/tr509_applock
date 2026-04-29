@@ -1,58 +1,50 @@
-package com.app.lockit.smartlock.model;
+package com.app.lockit.smartlock.model
 
-public class LanguageHandModel {
-    public String languageName;
-    public String isoLanguage;
-    public Boolean isCheck;
-    public int image;
-    private boolean isHandVisible;
+class LanguageHandModel(
+    @JvmField var languageName: String,
+    @JvmField var isoLanguage: String,
+    @JvmField var isCheck: Boolean?,
+    @JvmField var image: Int,
+    private var isHandVisible: Boolean
+) {
 
-
-    public LanguageHandModel(String languageName, String isoLanguage, Boolean isCheck, int image, boolean isHandVisible) {
-        this.languageName = languageName;
-        this.isoLanguage = isoLanguage;
-        this.isCheck = isCheck;
-        this.image = image;
-        this.isHandVisible = isHandVisible;
-
+    fun getLanguageName(): String {
+        return languageName
     }
 
-    public String getLanguageName() {
-        return languageName;
+    fun setLanguageName(languageName: String) {
+        this.languageName = languageName
     }
 
-    public void setLanguageName(String languageName) {
-        this.languageName = languageName;
+    fun getIsoLanguage(): String {
+        return isoLanguage
     }
 
-    public String getIsoLanguage() {
-        return isoLanguage;
+    fun setIsoLanguage(isoLanguage: String) {
+        this.isoLanguage = isoLanguage
     }
 
-    public void setIsoLanguage(String isoLanguage) {
-        this.isoLanguage = isoLanguage;
+    fun getCheck(): Boolean? {
+        return isCheck
     }
 
-    public Boolean getCheck() {
-        return isCheck;
+    fun setCheck(check: Boolean?) {
+        isCheck = check
     }
 
-    public void setCheck(Boolean check) {
-        isCheck = check;
+    fun getImage(): Int {
+        return image
     }
 
-    public int getImage() {
-        return image;
+    fun setImage(image: Int) {
+        this.image = image
     }
 
-    public void setImage(int image) {
-        this.image = image;
-    }
-    public boolean isHandVisible() {
-        return isHandVisible;
+    fun isHandVisible(): Boolean {
+        return isHandVisible
     }
 
-    public void setHandVisible(boolean handVisible) {
-        isHandVisible = handVisible;
+    fun setHandVisible(handVisible: Boolean) {
+        isHandVisible = handVisible
     }
 }

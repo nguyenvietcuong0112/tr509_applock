@@ -1,11 +1,17 @@
-package com.app.lockit.smartlock;
+package com.app.lockit.smartlock
 
-import android.graphics.drawable.Drawable;
-import android.content.pm.ApplicationInfo;
+import android.content.pm.ApplicationInfo
 
-public class AppInfo {
-    public ApplicationInfo info;
-    public CharSequence label;
-    public Drawable icon;
-    public boolean isLocked;
+class AppInfo {
+    @JvmField
+    var info: ApplicationInfo? = null
+
+    @JvmField
+    var label: String? = null
+
+    @JvmField
+    var version: String? = null
+
+    @JvmField
+    var isLocked: Boolean = false
 }

@@ -1,34 +1,20 @@
-package com.app.lockit.smartlock.utils;
+package com.app.lockit.smartlock.utils
 
-import android.content.Context;
-import android.util.AttributeSet;
-import android.view.MotionEvent;
+import android.content.Context
+import android.util.AttributeSet
+import android.view.MotionEvent
+import androidx.viewpager.widget.ViewPager
 
-import androidx.viewpager.widget.ViewPager;
+class NonSwipeAbleViewPager(context: Context, attrs: AttributeSet) : ViewPager(context, attrs) {
+    override fun onTouchEvent(ev: MotionEvent): Boolean = false
 
-public class NonSwipeAbleViewPager extends ViewPager {
+    override fun onInterceptTouchEvent(ev: MotionEvent): Boolean = false
 
-    public NonSwipeAbleViewPager(Context context, AttributeSet attrs) {
-        super(context, attrs);
+    override fun setCurrentItem(item: Int, smoothScroll: Boolean) {
+        super.setCurrentItem(item, smoothScroll)
     }
 
-    @Override
-    public boolean onTouchEvent(MotionEvent ev) {
-        return false;
-    }
-
-    @Override
-    public boolean onInterceptTouchEvent(MotionEvent ev) {
-        return false;
-    }
-
-    @Override
-    public void setCurrentItem(int item, boolean smoothScroll) {
-        super.setCurrentItem(item, smoothScroll);
-    }
-
-    @Override
-    public void setCurrentItem(int item) {
-        super.setCurrentItem(item, false);
+    override fun setCurrentItem(item: Int) {
+        super.setCurrentItem(item, false)
     }
 }

@@ -1,32 +1,31 @@
-package com.app.lockit.smartlock.utils;
+package com.app.lockit.smartlock.utils
 
-import android.content.Context;
-import android.widget.Toast;
+import android.content.Context
+import android.widget.Toast
 
-public class ToastUtils {
-    private static ToastUtils instance;
-    private Toast toast;
+class ToastUtils private constructor(context: Context) {
+    private val toast: Toast = Toast.makeText(context, "", Toast.LENGTH_SHORT)
 
-    public static ToastUtils getInstance(Context context) {
-        if (instance == null) {
-            instance = new ToastUtils(context);
+    fun showToast(message: String) {
+        toast.setText(message)
+        toast.duration = Toast.LENGTH_SHORT
+        toast.show()
+    }
+
+    companion object {
+        private var instance: ToastUtils? = null
+
+        @JvmStatic
+        fun getInstance(context: Context): ToastUtils {
+            if (instance == null) {
+                instance = ToastUtils(context)
+            }
+            return instance!!
         }
-        return instance;
-    }
 
-    private ToastUtils(Context context) {
-        toast = Toast.makeText(context, "", Toast.LENGTH_SHORT);
-    }
-
-    public void showToast(String message) {
-        toast.setText(message);
-        toast.setDuration(Toast.LENGTH_SHORT);
-        toast.show();
-    }
-
-    public static void release() {
-        if (instance != null) {
-            instance = null;
+        @JvmStatic
+        fun release() {
+            instance = null
         }
     }
 }

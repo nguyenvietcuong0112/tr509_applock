@@ -1,115 +1,62 @@
-package com.app.lockit.smartlock.utils.language;
+package com.app.lockit.smartlock.utils.language
 
-import android.view.LayoutInflater;
-import android.view.ViewGroup;
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.app.lockit.smartlock.databinding.ItemCustomLanguageBinding
+import com.app.lockit.smartlock.model.LanguageModel
+import java.util.ArrayList
 
-import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.RecyclerView;
+class LanguageCustomAdapter(newData: ArrayList<LanguageModel>) :
+    RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+    private val data: ArrayList<LanguageModel> = newData
+    private var onItemClickListener: OnItemClickListener? = null
+    private var checkedPosition = -1
 
-
-import com.app.lockit.smartlock.databinding.ItemCustomLanguageBinding;
-import com.app.lockit.smartlock.model.LanguageModel;
-
-import java.util.ArrayList;
-
-public class LanguageCustomAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    private ArrayList<LanguageModel> data = new ArrayList<>();
-    private OnItemClickListener onItemClickListener;
-    private int checkedPosition = -1;
-
-    public LanguageCustomAdapter(ArrayList<LanguageModel> newData) {
-        this.data = newData;
-    }
-
-    public void updateData(ArrayList<LanguageModel> newData) {
-        data.clear();
-        if (newData != null && !newData.isEmpty()) {
-            data.addAll(newData);
+    fun updateData(newData: ArrayList<LanguageModel>?) {
+        data.clear()
+        if (newData != null && newData.isNotEmpty()) {
+            data.addAll(newData)
         }
-        notifyDataSetChanged();
+        notifyDataSetChanged()
     }
 
-    public void setOnItemClickListener(OnItemClickListener onItemClickListener) {
-        this.onItemClickListener = onItemClickListener;
+    fun setOnItemClickListener(onItemClickListener: OnItemClickListener?) {
+        this.onItemClickListener = onItemClickListener
     }
 
-    @NonNull
-    @Override
-    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        ItemCustomLanguageBinding binding = ItemCustomLanguageBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
-        return new TabItemViewHolder(binding);
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        val binding =
+            ItemCustomLanguageBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return TabItemViewHolder(binding)
     }
 
-    @Override
-    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        ((TabItemViewHolder) holder).bind(position);
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        (holder as TabItemViewHolder).bind(position)
     }
 
-    class TabItemViewHolder extends RecyclerView.ViewHolder {
-        private ItemCustomLanguageBinding binding;
+    override fun getItemCount(): Int = data.size
 
-        public TabItemViewHolder(ItemCustomLanguageBinding binding) {
-            super(binding.getRoot());
-            this.binding = binding;
-        }
-
-        public void bind(int position) {
-          /*  LanguageModel languageModel = data.get(position);
-            binding.tvTitle.setText(languageModel.getLanguageName());
-
-            if (languageModel.getImage() == 0) {
-                binding.ivAvatar.setVisibility(View.GONE);
-            } else {
-                binding.ivAvatar.setVisibility(View.VISIBLE);
-                binding.ivAvatar.setImageResource(languageModel.getImage());
-            }
-
-            if (checkedPosition == -1) {
-                binding.imgSelected.setImageResource(R.drawable.ic_unchecked_language);
-            } else {
-                if (checkedPosition == getAdapterPosition()) {
-                    binding.imgSelected.setImageResource(R.drawable.ic_checked_language);
-                } else {
-                    binding.imgSelected.setImageResource(R.drawable.ic_unchecked_language);
-                }
-            }
-
-            binding.getRoot().setOnClickListener(v -> {
-                onItemClickListener.onPreviousPosition(checkedPosition);
-                binding.imgSelected.setImageResource(R.drawable.ic_checked_language);
-
-                if (checkedPosition != getAdapterPosition()) {
-                    notifyItemChanged(checkedPosition);
-                    checkedPosition = getAdapterPosition();
-                    onItemClickListener.onItemNewClick(position, languageModel);
-                }
-            });*/
+    inner class TabItemViewHolder(private val binding: ItemCustomLanguageBinding) :
+        RecyclerView.ViewHolder(binding.root) {
+        fun bind(position: Int) {
         }
     }
 
-    @Override
-    public int getItemCount() {
-        return data.size();
+    interface OnItemClickListener {
+        fun onItemNewClick(pos: Int, itemTabModel: LanguageModel)
+        fun onPreviousPosition(pos: Int)
     }
 
-    public interface OnItemClickListener {
-        void onItemNewClick(int pos, LanguageModel itemTabModel);
-        void onPreviousPosition(int pos);
+    fun unselectAll() {
+        checkedPosition = -1
+        notifyDataSetChanged()
     }
 
-    public void unselectAll() {
-        checkedPosition = -1;
-        notifyDataSetChanged();
-    }
-
-    /**
-     * Select a specific position in the adapter
-     * @param position Position to select
-     */
-    public void selectPosition(int position) {
-        if (position >= 0 && position < data.size()) {
-            checkedPosition = position;
-            notifyDataSetChanged();
+    fun selectPosition(position: Int) {
+        if (position >= 0 && position < data.size) {
+            checkedPosition = position
+            notifyDataSetChanged()
         }
     }
 }

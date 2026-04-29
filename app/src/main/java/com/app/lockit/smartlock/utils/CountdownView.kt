@@ -1,42 +1,33 @@
-package com.app.lockit.smartlock.utils;
+package com.app.lockit.smartlock.utils
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.util.AttributeSet;
-import android.view.View;
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
+import android.util.AttributeSet
+import android.view.View
 
-public class CountdownView extends View {
+class CountdownView(context: Context, attrs: AttributeSet) : View(context, attrs) {
+    private val paint: Paint = Paint()
+    private val oval: RectF = RectF()
+    private var sweepAngle = 360f
 
-    private Paint paint;
-    private RectF oval;
-    private float sweepAngle = 360;
-
-    public CountdownView(Context context, AttributeSet attrs) {
-        super(context, attrs);
-        init();
+    init {
+        paint.isAntiAlias = true
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 3f
+        paint.color = -0x00a8de
     }
 
-    private void init() {
-        paint = new Paint();
-        paint.setAntiAlias(true);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(3);
-        paint.setColor(0xFFFF5722);
-        oval = new RectF();
+    fun setSweepAngle(angle: Float) {
+        sweepAngle = angle
+        invalidate()
     }
 
-    public void setSweepAngle(float angle) {
-        this.sweepAngle = angle;
-        invalidate();
-    }
-
-    @Override
-    protected void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float padding = paint.getStrokeWidth() / 2;
-        oval.set(padding, padding, getWidth() - padding, getHeight() - padding);
-        canvas.drawArc(oval, 270, -sweepAngle, false, paint); // quay ngược
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val padding = paint.strokeWidth / 2
+        oval.set(padding, padding, width - padding, height - padding)
+        canvas.drawArc(oval, 270f, -sweepAngle, false, paint)
     }
 }

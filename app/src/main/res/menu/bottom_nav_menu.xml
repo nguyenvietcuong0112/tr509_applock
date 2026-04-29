@@ -6,10 +6,14 @@
         android:title="Applock" />
     <item
         android:id="@+id/nav_theme"
-        android:icon="@drawable/ic_theme_white"
+        android:icon="@drawable/ic_palette"
         android:title="Theme" />
     <item
+        android:id="@+id/nav_intruder"
+        android:icon="@drawable/ic_app_logo_premium"
+        android:title="Intruders" />
+    <item
         android:id="@+id/nav_settings"
-        android:icon="@drawable/settings_icon"
+        android:icon="@drawable/ic_policy_settings"
         android:title="Settings" />
 </menu>

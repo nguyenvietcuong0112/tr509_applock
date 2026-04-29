@@ -1,5 +1,5 @@
-package com.app.lockit.smartlock;
+package com.app.lockit.smartlock
 
-public class AppConstants {
-    public static final String PIN_CODE_KEY = "pinCode";
+object AppConstants {
+    const val PIN_CODE_KEY: String = "pinCode"
 }

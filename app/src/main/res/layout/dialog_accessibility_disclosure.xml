@@ -79,7 +79,7 @@
             android:layout_height="50dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
-            android:text="No, Thanks"
+            android:text="Cancel"
             android:textAllCaps="false"
             android:textColor="#888888"
             android:textSize="16sp" />

@@ -1,12 +1,17 @@
-package com.app.lockit.smartlock.utils;
+package com.app.lockit.smartlock.utils
 
-import com.google.android.gms.ads.nativead.NativeAd;
+import com.google.android.gms.ads.nativead.NativeAd
 
-public class AdsConfig {
-   public static NativeAd nativeAdLangStartSelect=null;
+object AdsConfig {
+    @JvmField
+    var nativeAdLangStartSelect: NativeAd? = null
 
-   public static NativeAd nativeAdSplashFull=null;
-   public static boolean isLoadAdLangStartSelect=false;
+    @JvmField
+    var nativeAdSplashFull: NativeAd? = null
 
-   public static NativeAd nativeIntro1=null;
+    @JvmField
+    var isLoadAdLangStartSelect: Boolean = false
+
+    @JvmField
+    var nativeIntro1: NativeAd? = null
 }

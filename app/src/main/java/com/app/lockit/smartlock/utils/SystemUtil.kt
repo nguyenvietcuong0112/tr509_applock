@@ -1,146 +1,141 @@
-package com.app.lockit.smartlock.utils;
+package com.app.lockit.smartlock.utils
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.res.Configuration;
-import android.database.Cursor;
-import android.net.ConnectivityManager;
-import android.net.Uri;
-import android.provider.MediaStore;
-import android.util.Log;
-import android.webkit.MimeTypeMap;
+import android.content.Context
+import android.content.SharedPreferences
+import android.content.res.Configuration
+import android.database.Cursor
+import android.net.ConnectivityManager
+import android.net.Uri
+import android.provider.MediaStore
+import android.util.Log
+import android.webkit.MimeTypeMap
+import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
+import java.net.URLDecoder
+import java.nio.charset.StandardCharsets
+import java.util.Locale
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
-import java.util.Locale;
+object SystemUtil {
+    private var myLocale: Locale? = null
 
-public class SystemUtil {
-    private static Locale myLocale;
-
-    // Lưu ngôn ngữ đã cài đặt
-    public static void saveLocale(Context context, String lang) {
-        setPreLanguage(context, lang);
+    @JvmStatic
+    fun saveLocale(context: Context, lang: String?) {
+        setPreLanguage(context, lang)
     }
 
-    // Load lại ngôn ngữ đã lưu và thay đổi chúng
-    public static void setLocale(Context context) {
-        String language = getPreLanguage(context);
-        if (language.equals("")) {
-            Configuration config = new Configuration();
-            Locale locale = Locale.getDefault();
-            Locale.setDefault(locale);
-            config.locale = locale;
-
-            context.getResources()
-                    .updateConfiguration(config, context.getResources().getDisplayMetrics());
+    @JvmStatic
+    fun setLocale(context: Context) {
+        val language = getPreLanguage(context)
+        if (language == "") {
+            val config = Configuration()
+            val locale = Locale.getDefault()
+            Locale.setDefault(locale)
+            config.locale = locale
+            context.resources.updateConfiguration(config, context.resources.displayMetrics)
         } else {
-            changeLang(language, context);
+            changeLang(language, context)
         }
     }
 
-    // method phục vụ cho việc thay đổi ngôn ngữ.
-    public static void changeLang(String lang, Context context) {
-        if (lang.equalsIgnoreCase(""))
-            return;
-        myLocale = new Locale(lang);
-        saveLocale(context, lang);
-        Locale.setDefault(myLocale);
-        Configuration config = new Configuration();
-        config.locale = myLocale;
-        context.getResources().updateConfiguration(config, context.getResources().getDisplayMetrics());
+    @JvmStatic
+    fun changeLang(lang: String, context: Context) {
+        if (lang.equals("", ignoreCase = true)) return
+        myLocale = Locale(lang)
+        saveLocale(context, lang)
+        Locale.setDefault(myLocale)
+        val config = Configuration()
+        config.locale = myLocale
+        context.resources.updateConfiguration(config, context.resources.displayMetrics)
     }
 
-    public static String getPreLanguage(Context mContext) {
-        SharedPreferences preferences = mContext.getSharedPreferences("data", Context.MODE_PRIVATE);
-        return preferences.getString("KEY_LANGUAGE", "en");
+    @JvmStatic
+    fun getPreLanguage(context: Context): String {
+        val preferences = context.getSharedPreferences("data", Context.MODE_PRIVATE)
+        return preferences.getString("KEY_LANGUAGE", "en") ?: "en"
     }
 
-    public static void setPreLanguage(Context context, String language) {
-        if (language == null || language == "") {
-            return;
-        } else {
-            SharedPreferences preferences = context.getSharedPreferences("data", Context.MODE_PRIVATE);
-            SharedPreferences.Editor editor = preferences.edit();
-            editor.putString("KEY_LANGUAGE", language);
-            editor.apply();
-        }
+    @JvmStatic
+    fun setPreLanguage(context: Context, language: String?) {
+        if (language.isNullOrEmpty()) return
+        val preferences: SharedPreferences = context.getSharedPreferences("data", Context.MODE_PRIVATE)
+        val editor = preferences.edit()
+        editor.putString("KEY_LANGUAGE", language)
+        editor.apply()
     }
 
-    public static String getPath(Context context, Uri uri) {
-        String[] projection = {MediaStore.Images.Media.DATA};
-        Cursor cursor = context.getContentResolver().query(uri, projection, null, null, null);
-        if (cursor == null) return null;
-        int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
-        cursor.moveToFirst();
-        String s = cursor.getString(column_index);
-        cursor.close();
-        return s;
+    @JvmStatic
+    fun getPath(context: Context, uri: Uri): String? {
+        val projection = arrayOf(MediaStore.Images.Media.DATA)
+        val cursor: Cursor? = context.contentResolver.query(uri, projection, null, null, null)
+        cursor ?: return null
+        val columnIndex = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA)
+        cursor.moveToFirst()
+        val s = cursor.getString(columnIndex)
+        cursor.close()
+        return s
     }
 
-    public static File fileFromContentUri(Context context, Uri contentUri) throws IOException {
-        String abc = "";
-        String fileName = "";
+    @JvmStatic
+    @Throws(IOException::class)
+    fun fileFromContentUri(context: Context, contentUri: Uri): File {
+        var abc = ""
         try {
-            String fileDevice = getPath(context, contentUri);
-            File file = new File(fileDevice);
-            abc = file.getName();
-        } catch (Exception e) {
-            String fileExtension = getFileExtension(context, contentUri);
+            val fileDevice = getPath(context, contentUri)
+            val file = File(fileDevice!!)
+            abc = file.name
+        } catch (_: Exception) {
+            val fileExtension = getFileExtension(context, contentUri)
             try {
-                String listUri[] = contentUri.toString().split("/");
-                String fileNameEx = listUri[listUri.length - 1];
-                Log.e("fileNameEx", fileNameEx);
-                String urlDecodedTitle = URLDecoder.decode(fileNameEx, StandardCharsets.UTF_8.toString());
-                String listUri2[] = urlDecodedTitle.split("_");
-                if (listUri2.length > 1) {
-                    for (int i = 0; i < listUri2.length - 1; i++) {
-                        abc += listUri2[i];
-                        if (i < listUri2.length - 2) {
-                            abc += "_";
+                val listUri = contentUri.toString().split("/")
+                val fileNameEx = listUri[listUri.size - 1]
+                Log.e("fileNameEx", fileNameEx)
+                val urlDecodedTitle = URLDecoder.decode(fileNameEx, StandardCharsets.UTF_8.toString())
+                val listUri2 = urlDecodedTitle.split("_")
+                if (listUri2.size > 1) {
+                    for (i in 0 until listUri2.size - 1) {
+                        abc += listUri2[i]
+                        if (i < listUri2.size - 2) {
+                            abc += "_"
                         }
                     }
                 } else {
-                    abc = urlDecodedTitle;
+                    abc = urlDecodedTitle
                 }
-                abc += "." + fileExtension;
-            } catch (Exception x) {
-                if (fileExtension != null) {
-                    abc = abc + fileExtension;
-                } else {
-                    abc = "";
-                }
+                abc += ".$fileExtension"
+            } catch (_: Exception) {
+                abc = if (fileExtension != null) abc + fileExtension else ""
             }
         }
-        fileName = abc;
-        File tempFile = new File(context.getCacheDir(), fileName);
-        tempFile.createNewFile();
-        try {
-            FileOutputStream oStream = new FileOutputStream(tempFile);
-            InputStream inputStream = context.getContentResolver().openInputStream(contentUri);
-            byte[] buf = new byte[1024];
-            int len;
-            while ((len = inputStream.read(buf)) > 0) {
-                oStream.write(buf, 0, len);
+
+        val tempFile = File(context.cacheDir, abc)
+        tempFile.createNewFile()
+        return try {
+            FileOutputStream(tempFile).use { oStream ->
+                context.contentResolver.openInputStream(contentUri)?.use { inputStream ->
+                    val buf = ByteArray(1024)
+                    var len: Int
+                    while (inputStream.read(buf).also { len = it } > 0) {
+                        oStream.write(buf, 0, len)
+                    }
+                    oStream.flush()
+                }
             }
-            oStream.flush();
-        } catch (Exception e) {
-            e.printStackTrace();
-            return tempFile;
+            tempFile
+        } catch (e: Exception) {
+            e.printStackTrace()
+            tempFile
         }
-        return tempFile;
     }
 
-    private static String getFileExtension(Context context, Uri uri) {
-        String fileType = context.getContentResolver().getType(uri);
-        return MimeTypeMap.getSingleton().getExtensionFromMimeType(fileType);
+    private fun getFileExtension(context: Context, uri: Uri): String? {
+        val fileType = context.contentResolver.getType(uri)
+        return MimeTypeMap.getSingleton().getExtensionFromMimeType(fileType)
     }
 
-    public static boolean isNetworkConnected(Context context) {
-        ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-        return cm.getActiveNetworkInfo() != null && cm.getActiveNetworkInfo().isConnected();
+    @JvmStatic
+    fun isNetworkConnected(context: Context): Boolean {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        return cm.activeNetworkInfo != null && cm.activeNetworkInfo!!.isConnected
     }
 }

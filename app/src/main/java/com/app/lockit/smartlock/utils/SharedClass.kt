@@ -1,50 +1,84 @@
-package com.app.lockit.smartlock.utils;
+package com.app.lockit.smartlock.utils
 
-import android.graphics.Bitmap;
-import android.net.Uri;
+import android.graphics.Bitmap
+import android.net.Uri
 
-import java.util.ArrayList;
-import java.util.List;
+object SharedClass {
+    @JvmField
+    var template_no: Int = 0
 
-//import com.mockingjay.blood.bloodpressureapp.bloodsugar.datamodel.CertificationsModel;
-//import com.mockingjay.blood.bloodpressureapp.bloodsugar.datamodel.PublicationsModel;
-//import com.mockingjay.blood.bloodpressureapp.bloodsugar.datamodel.TestScoreModel;
+    @JvmField
+    var flag: Int = 0
 
-public class SharedClass {
+    @JvmField
+    var page: Int = 0
 
-    public static int template_no = 0;
-    public static int flag, page = 0;
-    public static int status = 0; // 1 for create 2 for manage
-    public static String email;
-    public static List<String> interestsData = new ArrayList<>();
-    public static List<String> languageData = new ArrayList<>();
-    public static List<String> HobbiesData = new ArrayList<>();
-//    public static List<CertificationsModel> CertificationsData = new ArrayList<>();
-//    public static List<PublicationsModel> PublicationsData = new ArrayList<>();
-//    public static List<TestScoreModel> TestScoreData = new ArrayList<>();
-    public static Uri mImageUri = null;
-    public static String imgDecodableString = "";
-    public static StringBuilder htmlContent = new StringBuilder();
-    public static Bitmap bitmapAvatar=null;
-    public static int template = 0;
+    @JvmField
+    var status: Int = 0
 
+    @JvmField
+    var email: String? = null
 
-    public static Boolean openInterests = true;
-    public static Boolean openAchievements = true;
-    public static Boolean openActivitis = true;
-    public static Boolean openPublication = true;
-    public static Boolean openLanguages = true;
-    public static Boolean openAdditional = true;
-    public static Boolean openProject = true;
-    public static Boolean openReference = true;
-    public static Boolean openSignature = false;
+    @JvmField
+    var interestsData: MutableList<String> = ArrayList()
 
+    @JvmField
+    var languageData: MutableList<String> = ArrayList()
 
+    @JvmField
+    var HobbiesData: MutableList<String> = ArrayList()
 
-    public static  Boolean Page_break_default = true;
-    public static  Boolean Page_break_size = true;
-    public static  int PageMarginPosition = 0;
+    @JvmField
+    var mImageUri: Uri? = null
 
-    public static String filePath = null;
+    @JvmField
+    var imgDecodableString: String = ""
 
+    @JvmField
+    var htmlContent: StringBuilder = StringBuilder()
+
+    @JvmField
+    var bitmapAvatar: Bitmap? = null
+
+    @JvmField
+    var template: Int = 0
+
+    @JvmField
+    var openInterests: Boolean? = true
+
+    @JvmField
+    var openAchievements: Boolean? = true
+
+    @JvmField
+    var openActivitis: Boolean? = true
+
+    @JvmField
+    var openPublication: Boolean? = true
+
+    @JvmField
+    var openLanguages: Boolean? = true
+
+    @JvmField
+    var openAdditional: Boolean? = true
+
+    @JvmField
+    var openProject: Boolean? = true
+
+    @JvmField
+    var openReference: Boolean? = true
+
+    @JvmField
+    var openSignature: Boolean? = false
+
+    @JvmField
+    var Page_break_default: Boolean? = true
+
+    @JvmField
+    var Page_break_size: Boolean? = true
+
+    @JvmField
+    var PageMarginPosition: Int = 0
+
+    @JvmField
+    var filePath: String? = null
 }

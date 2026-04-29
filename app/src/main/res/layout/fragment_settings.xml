@@ -12,6 +12,36 @@
         android:padding="20dp">
 
         <LinearLayout
+            android:id="@+id/itemIntruderSelfie"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_setting_row"
+            android:paddingHorizontal="16dp"
+            android:layout_marginBottom="12dp"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_app_logo_premium"
+                app:tint="@color/black"/>
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="16dp"
+                android:text="Intruder Selfie"
+                android:textColor="@color/black"
+                android:textSize="16sp"/>
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchIntruder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/itemChangePassword"
             android:layout_width="match_parent"
             android:layout_height="64dp"

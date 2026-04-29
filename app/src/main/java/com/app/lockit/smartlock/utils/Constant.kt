@@ -1,33 +1,43 @@
-package com.app.lockit.smartlock.utils;
+package com.app.lockit.smartlock.utils
 
+import com.app.lockit.smartlock.R
+import com.app.lockit.smartlock.model.LanguageHandModel
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import java.util.ArrayList
 
-import com.app.lockit.smartlock.R;
-import com.app.lockit.smartlock.model.LanguageHandModel;
-import com.google.android.gms.ads.interstitial.InterstitialAd;
+object Constant {
+    @JvmField
+    var interIntro: InterstitialAd? = null
 
-import java.util.ArrayList;
+    @JvmField
+    var interNavBar: InterstitialAd? = null
 
-public class Constant {
-    public static InterstitialAd interIntro = null;
-    public static InterstitialAd interNavBar = null;
+    @JvmField
+    var inter_splash: Boolean = true
 
-    public static boolean inter_splash = true;
-    public static InterstitialAd interBudgetDetail = null;
-    public static InterstitialAd interAddTransaction = null;
-    public static InterstitialAd interSaveTransaction = null;
-    public static InterstitialAd interEditTransaction = null;
+    @JvmField
+    var interBudgetDetail: InterstitialAd? = null
 
-    public static ArrayList<LanguageHandModel> getLanguage() {
-        ArrayList<LanguageHandModel> listLanguage = new ArrayList<>();
-        listLanguage.add(new LanguageHandModel("Hindi", "hi", false, R.drawable.flag_hi,false));
-        listLanguage.add(new LanguageHandModel("Spanish", "es", false, R.drawable.flag_es,false));
-        listLanguage.add(new LanguageHandModel("English", "en", false, R.drawable.flag_en,true));
-        listLanguage.add(new LanguageHandModel("French", "fr", false, R.drawable.flag_fr,false));
-        listLanguage.add(new LanguageHandModel("German", "de", false, R.drawable.flag_de,false));
-        listLanguage.add(new LanguageHandModel("Italia", "it", false, R.drawable.flag_italia,false));
-        listLanguage.add(new LanguageHandModel("Portuguese", "pt", false, R.drawable.flag_portugese,false));
-        listLanguage.add(new LanguageHandModel("Korea", "ko", false, R.drawable.flag_korea,false));
-        return listLanguage;
+    @JvmField
+    var interAddTransaction: InterstitialAd? = null
+
+    @JvmField
+    var interSaveTransaction: InterstitialAd? = null
+
+    @JvmField
+    var interEditTransaction: InterstitialAd? = null
+
+    @JvmStatic
+    fun getLanguage(): ArrayList<LanguageHandModel> {
+        val listLanguage = ArrayList<LanguageHandModel>()
+        listLanguage.add(LanguageHandModel("Hindi", "hi", false, R.drawable.flag_hi, false))
+        listLanguage.add(LanguageHandModel("Spanish", "es", false, R.drawable.flag_es, false))
+        listLanguage.add(LanguageHandModel("English", "en", false, R.drawable.flag_en, true))
+        listLanguage.add(LanguageHandModel("French", "fr", false, R.drawable.flag_fr, false))
+        listLanguage.add(LanguageHandModel("German", "de", false, R.drawable.flag_de, false))
+        listLanguage.add(LanguageHandModel("Italia", "it", false, R.drawable.flag_italia, false))
+        listLanguage.add(LanguageHandModel("Portuguese", "pt", false, R.drawable.flag_portugese, false))
+        listLanguage.add(LanguageHandModel("Korea", "ko", false, R.drawable.flag_korea, false))
+        return listLanguage
     }
-
 }

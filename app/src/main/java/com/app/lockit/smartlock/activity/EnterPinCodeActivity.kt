@@ -1,178 +1,187 @@
-package com.app.lockit.smartlock.activity;
+package com.app.lockit.smartlock.activity
 
-import android.app.Activity;
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.Toast;
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.TextUtils
+import android.view.View
+import android.view.WindowManager
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.AppCompatButton
+import com.app.lockit.smartlock.AppLockService
+import com.app.lockit.smartlock.PinCodeManager
+import com.app.lockit.smartlock.R
+import com.app.lockit.smartlock.utils.IntruderManager
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.AppCompatButton;
+class EnterPinCodeActivity : AppCompatActivity(), View.OnClickListener {
 
-import com.app.lockit.smartlock.AppLockService;
-import com.app.lockit.smartlock.PinCodeManager;
-import com.app.lockit.smartlock.R;
+    private lateinit var pinCodeManager: PinCodeManager
+    private lateinit var pinContainer: View
+    private lateinit var rootLayout: View
+    private lateinit var pinEntryGroup: LinearLayout
+    private lateinit var dots: Array<ImageView>
+    private val currentPin = StringBuilder()
 
-public class EnterPinCodeActivity extends AppCompatActivity implements View.OnClickListener {
+    companion object {
+        private const val DEFAULT_GRACE_MS = 60_000L // 1 minute grace
+    }
 
-    private PinCodeManager pinCodeManager;
-    private View pinContainer;
-    private View rootLayout;
-    private LinearLayout pinEntryGroup;
-    private ImageView[] dots;
-    private StringBuilder currentPin = new StringBuilder();
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
         // Premium security: block screenshot/recents
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
-        setContentView(R.layout.activity_enter_pin_code);
+        window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+        setContentView(R.layout.activity_enter_pin_code)
 
-        pinCodeManager = new PinCodeManager(this);
+        pinCodeManager = PinCodeManager(this)
 
-        initViews();
-        applyTheme();
-        setupKeypad();
-        showPinEntry();
+        initViews()
+        applyTheme()
+        setupKeypad()
+        showPinEntry()
     }
 
-    private void initViews() {
-        rootLayout = findViewById(R.id.rootLayout);
-        pinContainer = findViewById(R.id.pinContainer);
-        pinEntryGroup = findViewById(R.id.pinEntryGroup);
+    private fun initViews() {
+        rootLayout = findViewById(R.id.rootLayout)
+        pinContainer = findViewById(R.id.pinContainer)
+        pinEntryGroup = findViewById(R.id.pinEntryGroup)
 
-        dots = new ImageView[4];
-        dots[0] = findViewById(R.id.dot1);
-        dots[1] = findViewById(R.id.dot2);
-        dots[2] = findViewById(R.id.dot3);
-        dots[3] = findViewById(R.id.dot4);
+        dots = arrayOf(
+            findViewById(R.id.dot1),
+            findViewById(R.id.dot2),
+            findViewById(R.id.dot3),
+            findViewById(R.id.dot4)
+        )
     }
 
-    private void applyTheme() {
+    private fun applyTheme() {
         if (pinCodeManager.isThemeImage()) {
-            rootLayout.setBackgroundResource(pinCodeManager.getThemeValue());
+            rootLayout.setBackgroundResource(pinCodeManager.getThemeValue())
         } else {
-            rootLayout.setBackgroundColor(pinCodeManager.getThemeValue());
+            rootLayout.setBackgroundColor(pinCodeManager.getThemeValue())
         }
     }
 
-    private void setupKeypad() {
-        int[] buttonIds = {
-                R.id.btn0, R.id.btn1, R.id.btn2, R.id.btn3, R.id.btn4,
-                R.id.btn5, R.id.btn6, R.id.btn7, R.id.btn8, R.id.btn9
-        };
+    private fun setupKeypad() {
+        val buttonIds = intArrayOf(
+            R.id.btn0, R.id.btn1, R.id.btn2, R.id.btn3, R.id.btn4,
+            R.id.btn5, R.id.btn6, R.id.btn7, R.id.btn8, R.id.btn9
+        )
 
-        for (int id : buttonIds) {
-            findViewById(id).setOnClickListener(this);
+        for (id in buttonIds) {
+            findViewById<View>(id).setOnClickListener(this)
         }
 
-        findViewById(R.id.btnDelete).setOnClickListener(v -> onDeleteClick());
+        findViewById<View>(R.id.btnDelete).setOnClickListener { onDeleteClick() }
     }
 
-    @Override
-    public void onClick(View v) {
-        if (v instanceof AppCompatButton) {
-            String text = ((AppCompatButton) v).getText().toString();
-            onNumberClick(text);
+    override fun onClick(v: View) {
+        if (v is AppCompatButton) {
+            val text = v.text.toString()
+            onNumberClick(text)
         }
     }
 
-    private void onNumberClick(String digit) {
-        if (currentPin.length() < 4) {
-            currentPin.append(digit);
-            updateDots();
+    private fun onNumberClick(digit: String) {
+        if (currentPin.length < 4) {
+            currentPin.append(digit)
+            updateDots()
 
-            if (currentPin.length() == 4) {
-                new Handler(Looper.getMainLooper()).postDelayed(this::validatePin, 200);
+            if (currentPin.length == 4) {
+                Handler(Looper.getMainLooper()).postDelayed({ validatePin() }, 200)
             }
         }
     }
 
-    private void onDeleteClick() {
-        if (currentPin.length() > 0) {
-            currentPin.deleteCharAt(currentPin.length() - 1);
-            updateDots();
+    private fun onDeleteClick() {
+        if (currentPin.isNotEmpty()) {
+            currentPin.deleteAt(currentPin.length - 1)
+            updateDots()
         }
     }
 
-    private void updateDots() {
-        for (int i = 0; i < dots.length; i++) {
-            if (i < currentPin.length()) {
-                dots[i].setImageResource(R.drawable.pin_dot_filled);
+    private fun updateDots() {
+        for (i in dots.indices) {
+            if (i < currentPin.length) {
+                dots[i].setImageResource(R.drawable.pin_dot_filled)
             } else {
-                dots[i].setImageResource(R.drawable.pin_dot_empty);
+                dots[i].setImageResource(R.drawable.pin_dot_empty)
             }
         }
     }
 
-    private void validatePin() {
-        String enteredPin = currentPin.toString();
+    private fun validatePin() {
+        val enteredPin = currentPin.toString()
         if (pinCodeManager.validatePinCode(enteredPin)) {
-            onUnlockSuccess();
+            onUnlockSuccess()
         } else {
-            Toast.makeText(this, "Incorrect Password", Toast.LENGTH_SHORT).show();
-            currentPin.setLength(0);
-            updateDots();
+            Toast.makeText(this, "Incorrect Password", Toast.LENGTH_SHORT).show()
+
+            // Intruder Selfie trigger
+            if (pinCodeManager.isIntruderSelfieEnabled()) {
+                val fails = pinCodeManager.getFailedAttemptsCount()
+                if (fails >= 3) {
+                    IntruderManager.takeSelfie(this, this)
+                }
+            }
+
+            currentPin.setLength(0)
+            updateDots()
         }
     }
 
-    private void showPinEntry() {
-        pinContainer.setVisibility(View.VISIBLE);
-        pinEntryGroup.setVisibility(View.VISIBLE);
+    private fun showPinEntry() {
+        pinContainer.visibility = View.VISIBLE
+        pinEntryGroup.visibility = View.VISIBLE
     }
 
-    private static final long DEFAULT_GRACE_MS = 60_000L; // 1 minute grace
-
-    private void onUnlockSuccess() {
-        String pkg = getIntent().getStringExtra("locked_package_name");
-        if (TextUtils.isEmpty(pkg))
-            pkg = getPackageName();
+    private fun onUnlockSuccess() {
+        var pkg = intent.getStringExtra("locked_package_name")
+        if (TextUtils.isEmpty(pkg)) {
+            pkg = packageName
+        }
 
         // No grace period for security-sensitive system windows
-        boolean isSystemAction = "qs_internet_dialog".equals(pkg)
-                || (pkg != null && (pkg.equals("com.android.settings") || pkg.contains("packageinstaller")));
+        val isSystemAction = "qs_internet_dialog" == pkg ||
+                (pkg != null && (pkg == "com.android.settings" || pkg.contains("packageinstaller")))
 
-        long graceMs = isSystemAction ? 0L : DEFAULT_GRACE_MS;
-        pinCodeManager.unlockAppTemporarily(pkg, graceMs);
+        val graceMs = if (isSystemAction) 0L else DEFAULT_GRACE_MS
+        pinCodeManager.unlockAppTemporarily(pkg ?: packageName, graceMs)
 
-        sendUnlockBroadcast(pkg);
+        sendUnlockBroadcast(pkg)
 
-        setResult(Activity.RESULT_OK);
-        finishAndRemoveTask();
+        setResult(Activity.RESULT_OK)
+        finishAndRemoveTask()
     }
 
-    private void sendUnlockBroadcast(String pkg) {
-        Intent b = new Intent(AppLockService.ACTION_UNLOCK);
-        b.putExtra("pkg", pkg);
-        sendBroadcast(b);
+    private fun sendUnlockBroadcast(pkg: String?) {
+        val b = Intent(AppLockService.ACTION_UNLOCK)
+        b.putExtra("pkg", pkg)
+        sendBroadcast(b)
     }
 
-    private void exitToHome() {
-        sendUnlockBroadcast(getIntent().getStringExtra("locked_package_name"));
+    private fun exitToHome() {
+        sendUnlockBroadcast(intent.getStringExtra("locked_package_name"))
 
-        Intent home = new Intent(Intent.ACTION_MAIN);
-        home.addCategory(Intent.CATEGORY_HOME);
-        home.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        startActivity(home);
-        finishAndRemoveTask();
+        val home = Intent(Intent.ACTION_MAIN).apply {
+            addCategory(Intent.CATEGORY_HOME)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        startActivity(home)
+        finishAndRemoveTask()
     }
 
-    @Override
-    protected void onStop() {
-        super.onStop();
-        sendUnlockBroadcast(getIntent().getStringExtra("locked_package_name"));
+    override fun onStop() {
+        super.onStop()
+        sendUnlockBroadcast(intent.getStringExtra("locked_package_name"))
     }
 
-    @Override
-    public void onBackPressed() {
-        exitToHome();
+    override fun onBackPressed() {
+        exitToHome()
     }
 }

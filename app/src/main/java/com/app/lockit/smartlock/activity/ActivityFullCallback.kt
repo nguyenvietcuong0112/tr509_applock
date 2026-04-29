@@ -1,5 +1,5 @@
-package com.app.lockit.smartlock.activity;
+package com.app.lockit.smartlock.activity
 
-public interface ActivityFullCallback {
-    void onResultFromActivityFull();
+interface ActivityFullCallback {
+    fun onResultFromActivityFull()
 }

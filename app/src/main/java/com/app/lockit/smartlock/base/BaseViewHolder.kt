@@ -1,13 +1,8 @@
-package com.app.lockit.smartlock.base;
+package com.app.lockit.smartlock.base
 
-import android.view.View;
+import android.view.View
+import androidx.recyclerview.widget.RecyclerView
 
-import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.RecyclerView;
-
-public abstract class BaseViewHolder extends RecyclerView.ViewHolder {
-    public BaseViewHolder(@NonNull View itemView) {
-        super(itemView);
-    }
-    public abstract void bind(int position);
+abstract class BaseViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    abstract fun bind(position: Int)
 }

@@ -1,57 +1,44 @@
-package com.app.lockit.smartlock.utils;
+package com.app.lockit.smartlock.utils
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
+import android.app.Activity
+import android.app.Application
+import android.os.Bundle
 
-import androidx.annotation.NonNull;
+class AppActivityTracker private constructor() : Application.ActivityLifecycleCallbacks {
+    private var currentActivity: Activity? = null
 
-public class AppActivityTracker implements Application.ActivityLifecycleCallbacks {
-
-    private static AppActivityTracker instance;
-    private Activity currentActivity;
-
-    private AppActivityTracker() {}
-
-    public static AppActivityTracker getInstance() {
-        if (instance == null) {
-            instance = new AppActivityTracker();
-        }
-        return instance;
+    fun register(application: Application) {
+        application.registerActivityLifecycleCallbacks(this)
     }
 
-    public void register(Application application) {
-        application.registerActivityLifecycleCallbacks(this);
+    fun getCurrentActivity(): Activity? = currentActivity
+
+    override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
+    override fun onActivityStarted(activity: Activity) {}
+
+    override fun onActivityResumed(activity: Activity) {
+        currentActivity = activity
     }
 
-    public Activity getCurrentActivity() {
-        return currentActivity;
-    }
-
-    @Override
-    public void onActivityCreated(@NonNull Activity activity, Bundle savedInstanceState) {}
-
-    @Override
-    public void onActivityStarted(@NonNull Activity activity) {}
-
-    @Override
-    public void onActivityResumed(@NonNull Activity activity) {
-        currentActivity = activity; // Track the current activity
-    }
-
-    @Override
-    public void onActivityPaused(@NonNull Activity activity) {
-        if (currentActivity == activity) {
-            currentActivity = null; // Clear when activity is paused
+    override fun onActivityPaused(activity: Activity) {
+        if (currentActivity === activity) {
+            currentActivity = null
         }
     }
 
-    @Override
-    public void onActivityStopped(@NonNull Activity activity) {}
+    override fun onActivityStopped(activity: Activity) {}
+    override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
+    override fun onActivityDestroyed(activity: Activity) {}
 
-    @Override
-    public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle outState) {}
+    companion object {
+        private var instance: AppActivityTracker? = null
 
-    @Override
-    public void onActivityDestroyed(@NonNull Activity activity) {}
+        @JvmStatic
+        fun getInstance(): AppActivityTracker {
+            if (instance == null) {
+                instance = AppActivityTracker()
+            }
+            return instance!!
+        }
+    }
 }

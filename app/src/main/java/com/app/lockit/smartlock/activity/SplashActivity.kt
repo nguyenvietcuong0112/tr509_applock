@@ -1,43 +1,44 @@
-package com.app.lockit.smartlock.activity;
+package com.app.lockit.smartlock.activity
 
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.provider.Settings;
-import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import androidx.appcompat.app.AppCompatActivity
+import com.app.lockit.smartlock.AppLockService
+import com.app.lockit.smartlock.R
 
-import com.app.lockit.smartlock.AppLockService;
-import com.app.lockit.smartlock.R;
+class SplashActivity : AppCompatActivity() {
 
-public class SplashActivity extends AppCompatActivity {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_splash)
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_splash);
-
-        new Handler().postDelayed(() -> {
+        Handler(Looper.getMainLooper()).postDelayed({
             if (hasRequiredPermissions()) {
-                startActivity(new Intent(SplashActivity.this, MainActivity.class));
+                startActivity(Intent(this@SplashActivity, MainActivity::class.java))
             } else {
-                startActivity(new Intent(SplashActivity.this, PermissionActivity.class));
+                startActivity(Intent(this@SplashActivity, PermissionActivity::class.java))
             }
-            finish();
-        }, 2000);
+            finish()
+        }, 2000)
     }
 
-    private boolean hasRequiredPermissions() {
-        boolean overlay = true;
+    private fun hasRequiredPermissions(): Boolean {
+        var overlay = true
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            overlay = Settings.canDrawOverlays(this);
+            overlay = Settings.canDrawOverlays(this)
         }
-        
-        String service = getPackageName() + "/" + AppLockService.class.getName();
-        String enabledServices = Settings.Secure.getString(getContentResolver(),
-                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-        boolean accessibility = enabledServices != null && enabledServices.contains(service);
-        
-        return overlay && accessibility;
+
+        val service = "$packageName/${AppLockService::class.java.name}"
+        val enabledServices = Settings.Secure.getString(
+            contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+        )
+        val accessibility = enabledServices?.contains(service) == true
+
+        return overlay && accessibility
     }
 }
